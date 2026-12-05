@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import Any, Generic, NoReturn, TypeVar
 
 T = TypeVar("T")
 U = TypeVar("U")
 
 
-class ErrorCode(str, Enum):
+class ErrorCode(StrEnum):
     """Canonical error codes for deterministic diagnostics."""
 
     UNSUPPORTED = "UNSUPPORTED"

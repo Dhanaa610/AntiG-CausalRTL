@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+import sys
 import tempfile
 import time
 from collections.abc import Callable, Mapping, Sequence
@@ -69,6 +70,9 @@ class _WindowsJobObject:
     """Minimal ctypes wrapper around a Windows Job Object for memory & process-tree limits."""
 
     def __init__(self, memory_limit_mb: int | None) -> None:
+        if sys.platform != "win32":
+            raise OSError("_WindowsJobObject is only supported on Windows")
+
         import ctypes
         from ctypes import wintypes
 
@@ -204,7 +208,7 @@ def run_sandboxed(
         if os.name == "posix" and cfg.memory_limit_mb is not None:
             preexec_fn = _posix_rlimit_preexec(cfg.memory_limit_mb)
 
-        if os.name == "nt":
+        if sys.platform == "win32":
             win_job = _WindowsJobObject(cfg.memory_limit_mb)
 
         proc = subprocess.Popen(
