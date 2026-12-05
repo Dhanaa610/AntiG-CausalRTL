@@ -122,7 +122,7 @@ def _probe_cli(
 
     res = run_sandboxed(
         [exe, *version_args],
-        SandboxConfig(timeout_seconds=10.0, memory_limit_mb=512),
+        SandboxConfig(timeout_seconds=10.0, memory_limit_mb=None, isolate_env=False),
     )
     if isinstance(res, Err):
         return ToolCheck(

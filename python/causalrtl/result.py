@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Generic, NoReturn, TypeVar, Union
+from typing import Any, Generic, NoReturn, TypeVar
 
 T = TypeVar("T")
 U = TypeVar("U")
@@ -88,4 +88,4 @@ class Err:
         return self
 
 
-Result = Union[Ok[T], Err]  # noqa: UP007
+Result = Ok[T] | Err
