@@ -1,0 +1,13 @@
+[package]
+name = "causalrtl-trace"
+version = "0.1.0"
+edition = "2021"
+description = "Memory-mapped VCD/FST trace reader, indexer, and query engine for CausalRTL"
+
+[lib]
+name = "causalrtl_trace"
+crate-type = ["rlib"]
+
+[dependencies]
+thiserror = "1.0"
+memmap2 = "0.9"

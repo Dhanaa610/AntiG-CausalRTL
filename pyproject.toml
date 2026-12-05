@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "causalrtl"
+version = "0.1.0"
+description = "Counterfactual debugging engine for RTL with a verification-gated repair loop"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.12.0",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+]
+eda = [
+    "pyslang>=6.0.0",
+    "cocotb>=1.9.0",
+]
+api = [
+    "fastapi>=0.111.0",
+    "uvicorn>=0.30.0",
+]
+
+[project.scripts]
+causalrtl = "causalrtl.cli.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/causalrtl"]
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+pythonpath = ["python"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["python"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "python"
+packages = ["causalrtl"]
